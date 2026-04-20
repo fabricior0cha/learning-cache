@@ -1,0 +1,23 @@
+services:
+  database:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: local_user
+      POSTGRES_PASSWORD: local_password
+      POSTGRES_DB: postgres
+    volumes:
+      - ./create.sql:/docker-entrypoint-initdb.d/01-create.sql:ro
+    ports:
+      - "5433:5432"
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+networks:
+  default:
+    name: write-behind-network

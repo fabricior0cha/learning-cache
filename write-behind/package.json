@@ -1,0 +1,21 @@
+{
+  "name": "cache-aside",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"node index.js\" \"node worker.js\"",
+    "compose:up": "cd infra && docker-compose up -d",
+    "compose:down": "cd infra && docker-compose down -v",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "amqplib": "^1.0.3",
+    "concurrently": "^9.2.1",
+    "pg": "^8.20.0",
+    "redis": "^5.12.1"
+  }
+}

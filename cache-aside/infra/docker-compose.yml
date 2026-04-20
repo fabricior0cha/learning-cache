@@ -1,0 +1,11 @@
+services:
+  database:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: local_user
+      POSTGRES_PASSWORD: local_password
+      POSTGRES_DB: postgres
+    volumes:
+      - ./create.sql:/docker-entrypoint-initdb.d/01-create.sql:ro
+    ports:
+      - "5433:5432"
